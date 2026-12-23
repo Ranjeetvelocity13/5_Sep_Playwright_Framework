@@ -1,0 +1,73 @@
+//image you developing a playwright framework
+
+test("Demo",async({page})=>{
+
+   code
+});
+test("Demo",async({page})=>{
+
+  code
+});
+
+Demo - 1
+Sugegst some changes
+After that you midifit the test
+
+Demo - 2
+Suggest soem chages
+After that you midifiy the test
+
+Demo -3
+
+keep multiple copies of files
+create folder like project_old, project_final, project_latest
+manually compare files
+lose previous workking code
+
+//What is version control
+Version control is a system that tracks changes made to file over Timeout
+it helps dev/application
+
+1. Track every modification 
+2. Maintain deifferent version
+3.idenfify who changed the code
+4. Understand what was chages
+5. Restore prvious version
+6. Collaborate with multiple QAs
+
+//Types of version control system
+1. Local version control system. - LVCS
+                   Local COMPURE
+File ---------> V1, V2,V3 - version dataBase
+
+Version history is maintained on one computer
+
+2. Centerlized version control syatem - CVCS
+
+                        Repostory
+                         
+                        SVN server
+
+            SVN clinet           SVN Clinet 2
+One Central server store the repsoity
+
+3. DVCS - Distributed version control system.
+                           
+                                Repositroy
+
+                Repositroy 1      Repositroy2    R3
+               
+
+                working copy 1      WC2         WC2
+                     
+Every QA has a complegte local Repositroy
+QA can commout chnages locally
+
+Example - Git 
+
+git is free open source  Distributed version control system.
+it was deveoped in 2005
+Its purpose is to track changes in source code and manage collaboration b/w QA.
+
+
+Git 

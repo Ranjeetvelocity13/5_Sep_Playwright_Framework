@@ -1,0 +1,24 @@
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/screenshots/
+/trace/
+/coverage/
+
+# Allure Reports
+/allure-report/
+/reports/
+
+# Logs and local OS files
+/logs/
+*.log
+.DS_Store
+
+# Environment files
+.env
+.env.*
+!.env.example

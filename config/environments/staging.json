@@ -1,0 +1,8 @@
+{
+  "name": "stging",
+  "baseURL": "https://www.facebook.com/",
+  "credentials": {
+    "password": "secret_sauce",
+    "users": { "standard": "standard_user", "lockedOut": "locked_out_user" }
+  }
+}

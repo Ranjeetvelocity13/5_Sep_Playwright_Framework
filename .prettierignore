@@ -1,0 +1,51 @@
+
+# Prettier ignore patterns are relative to the repository root.
+
+# Dependencies
+# Installed package files are managed by npm, not formatted as project source.
+node_modules/
+
+# Environment files
+# Local environment files can contain machine-specific settings or credentials.
+.env
+.env.*
+
+# Logs
+# Runtime logs are generated output and may grow after each test run.
+logs/
+*.log
+
+# Test results
+# Playwright's raw results, HTML report, and Allure data are regenerated per run.
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+
+# Generated reports
+# Keep generated reporter output and coverage artifacts out of formatting.
+reports/
+html-report/
+json-report/
+junit-report/
+coverage/
+
+# Screenshots and videos
+# Binary evidence files are produced by tests and cannot be formatted as text.
+screenshot/
+screenshots/
+videos/
+
+# Package lock file
+# npm generates this dependency snapshot; avoid rewriting it with a formatter.
+package-lock.json
+
+# Temporary files
+# Scratch files are not maintained source files.
+*.tmp
+*.temp
+
+# Build output
+# Compiled or bundled files are recreated from source.
+dist/
+build/

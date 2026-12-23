@@ -1,0 +1,59 @@
+{
+  "orderFlow": {
+    "product": "Sauce Labs Backpack",
+    "customer": {
+      "firstName": "Ranjeet",
+      "lastName": "Kendre",
+      "postalCode": "411001"
+    }
+  },
+  "purchaseJourney": {
+    "products": ["Sauce Labs Backpack", "Sauce Labs Bike Light"],
+    "customer": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "postalCode": "12345"
+    }
+  },
+  "removeItemJourney": {
+    "productsToAdd": [
+      "Sauce Labs Backpack",
+      "Sauce Labs Bike Light",
+      "Sauce Labs Onesie"
+    ],
+    "productToRemove": "Sauce Labs Onesie",
+    "productsAfterRemoval": ["Sauce Labs Backpack", "Sauce Labs Bike Light"],
+    "customer": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "postalCode": "12345"
+    }
+  },
+  "resetCartJourney": {
+    "productsBeforeReset": ["Sauce Labs Backpack", "Sauce Labs Bike Light"],
+    "productAfterReset": "Sauce Labs Fleece Jacket",
+    "customer": {
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "postalCode": "54321"
+    }
+  },
+  "repeatPurchases": [
+    {
+      "product": "Sauce Labs Backpack",
+      "customer": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "postalCode": "12345"
+      }
+    },
+    {
+      "product": "Sauce Labs Bike Light",
+      "customer": {
+        "firstName": "Jane",
+        "lastName": "Smith",
+        "postalCode": "67890"
+      }
+    }
+  ]
+}
