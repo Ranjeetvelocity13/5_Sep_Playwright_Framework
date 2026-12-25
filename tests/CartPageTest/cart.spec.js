@@ -18,6 +18,18 @@ test.describe("Cart Module @regression", () => {
     expect(await cartPage.getCartCount()).toBe(2);
   });
 
+  test("TC_CART_011: cart badge reflects number of added items @smoke", async ({
+    inventoryPage,
+    cartPage,
+  }) => {
+    await inventoryPage.addMultipleProducts([
+      "Sauce Labs Backpack",
+      "Sauce Labs Bike Light",
+    ]);
+    await inventoryPage.goToCart();
+    expect(await cartPage.getCartCount()).toBe(2);
+  });
+
   test("TC_CART_02: added items appear in the cart", async ({
     inventoryPage,
     cartPage,
