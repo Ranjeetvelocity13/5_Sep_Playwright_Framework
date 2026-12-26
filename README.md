@@ -162,8 +162,8 @@ The [GitHub Actions workflow](./.github/workflows/playwright.yml) runs on pushes
 and pull requests targeting `main` or `master`, and can also be started manually
 from the Actions tab. It installs dependencies and browsers, runs the Playwright
 suite, and uploads the HTML report and failure evidence. See the
-[GitHub Actions teaching guide](./GITHUB_ACTIONS_PLAYWRIGHT_GUIDE.md) for setup
-instructions, a workflow walkthrough, and a classroom exercise.
+[GitHub Actions setup and usage guide](./GITHUB_ACTIONS_PLAYWRIGHT_GUIDE.md) for
+setup instructions, a workflow walkthrough, and validation steps.
 
 ## Project layout
 

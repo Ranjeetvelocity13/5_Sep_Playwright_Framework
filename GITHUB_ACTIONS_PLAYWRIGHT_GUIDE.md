@@ -1,12 +1,12 @@
-# GitHub Actions with Playwright: Setup and Teaching Guide
+# GitHub Actions with Playwright: Setup and Usage
 
-This guide explains how this repository runs Playwright tests automatically
-with GitHub Actions. It is written as a hands-on lesson: students can follow the
-steps, make a small change, and see the workflow run.
+This guide describes how this repository runs Playwright tests automatically
+with GitHub Actions, how to configure the workflow, and how to review its
+results.
 
-## Learning goals
+## Objectives
 
-By the end of the lesson, students should be able to:
+After following this guide, contributors should be able to:
 
 - Explain what a workflow, event, job, step, and runner are.
 - Find the workflow file and identify its triggers.
@@ -16,24 +16,24 @@ By the end of the lesson, students should be able to:
 ## Prerequisites
 
 - A GitHub account and access to this repository.
-- Git installed and configured on the student's computer.
+- Git installed and configured on the local development environment.
 - Node.js LTS and npm installed.
 - The project dependencies installed with `npm ci`.
 
-The workflow uses a GitHub-hosted Ubuntu runner. Students do not need to
-install Linux or configure a separate CI server.
+The workflow uses a GitHub-hosted Ubuntu runner. No separate CI server or local
+Linux installation is required.
 
 ## What GitHub Actions does
 
 GitHub Actions is GitHub's automation service. A workflow describes tasks to
 run in response to events, such as a push or pull request. In this project:
 
-1. A student pushes a change or opens a pull request.
+1. A contributor pushes a change or opens a pull request.
 2. GitHub starts an Ubuntu virtual machine, called a **runner**.
 3. The runner checks out the repository and installs Node.js.
 4. It installs project packages and Playwright's browsers.
 5. It runs the Playwright test suite.
-6. It uploads the report and test evidence for the class to inspect.
+6. It uploads the report and test evidence for review.
 
 The main terms:
 
@@ -60,7 +60,7 @@ GitHub only discovers workflow files inside `.github/workflows/`. The project
 also includes `package-lock.json`; `npm ci` uses this lockfile to install the
 same dependency versions in CI as locally.
 
-Before class, verify the default branch is named `main` or `master`, because
+Before the first run, verify the default branch is named `main` or `master`, because
 the current workflow listens for pushes to those branches and pull requests
 targeting them. If the repository uses a different default branch, add that
 branch name to both trigger lists in `playwright.yml`.
@@ -184,25 +184,25 @@ To open the local HTML report after a run:
 npx playwright show-report reports/html-report
 ```
 
-The CI workflow runs on a clean Linux machine, so a test that passes only on
-one student's computer may still fail in CI. Read the failed step and its logs
+The CI workflow runs on a clean Linux machine, so a test that passes only in
+one local environment may still fail in CI. Review the failed step and its logs
 before changing the workflow.
 
-## Hands-on class exercise
+## Validate the workflow
 
-### 1. Make a branch
+### 1. Create a feature branch
 
-Students should work on their own branch instead of pushing directly to the
-shared default branch:
+Use a feature branch rather than pushing directly to the shared default
+branch:
 
 ```bash
-git switch -c student-name/ci-practice
+git switch -c feature/ci-practice
 ```
 
-### 2. Make a small test change
+### 2. Make a test change
 
-For example, update an assertion or add a small test under the existing
-`tests/` directory. Do not add real credentials or private application data.
+Update an assertion or add a test under the existing `tests/` directory. Do
+not add real credentials or private application data.
 
 Run the relevant test locally, then run the full suite if time permits:
 
@@ -211,27 +211,27 @@ npx playwright test tests/LoginPageTest
 npx playwright test
 ```
 
-### 3. Commit and push
+### 3. Commit and push the change
 
 ```bash
 git add tests
 git commit -m "Add a practice Playwright assertion"
-git push -u origin student-name/ci-practice
+git push -u origin feature/ci-practice
 ```
 
 ### 4. Open a pull request
 
-On GitHub, create a pull request from the student's branch into `main` or
-`master`. The `pull_request` event starts the workflow. Students can also use
-**Actions → Playwright Tests → Run workflow** to start a manual run.
+On GitHub, create a pull request from the feature branch into `main` or
+`master`. The `pull_request` event starts the workflow. A manual run can also be
+started from **Actions → Playwright Tests → Run workflow**.
 
 ### 5. Inspect the result
 
-Open the **Actions** tab, select the run, and inspect:
+Open the **Actions** tab, select the run, and review:
 
 1. The `test` job and its steps.
 2. The output under **Run Playwright tests**.
-3. The green check or red failure indicator on the pull request.
+3. The success or failure status on the pull request.
 4. The **Artifacts** section at the bottom of the run page; download
    `playwright-test-results` and open the HTML report locally if needed.
 
@@ -259,9 +259,9 @@ it signals that the proposed change needs attention before merging.
 - Review logs before sharing them; logs can contain values printed by tests.
 - Use approved test environments and test accounts.
 
-## Instructor wrap-up
+## Verification checklist
 
-Ask students to identify the event, runner, job, and test command in the
-workflow. Then have them explain why CI runs only Chromium while the local
-configuration can run more browsers, or what would change if the workflow
-listened to a different branch or uploaded a different artifact.
+- Confirm the workflow file is present on the repository's default branch.
+- Confirm a push, pull request, and manual run start the expected workflow.
+- Confirm the `test` job runs Chromium and uploads the expected artifacts.
+- Review failures and artifacts before approving a pull request.
